@@ -19,10 +19,8 @@ body{margin:0;background:var(--bg);color:var(--text);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;
   padding-bottom:110px}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
-header{text-align:center;padding:36px 0 18px}
-header h1{margin:0;font-size:34px;letter-spacing:6px;font-weight:800;
-  background:linear-gradient(90deg,var(--purple),var(--purple2));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
+header{text-align:center;padding:24px 0 18px}
+.logo{display:block;width:min(560px,92vw);max-height:240px;height:auto;margin:0 auto 8px;object-fit:contain}
 header p{margin:6px 0 0;color:var(--muted);font-size:14px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);
   display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line)}
@@ -74,7 +72,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 0 10px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>NOVELA</h1><p>Pick your drinks and send your order on WhatsApp</p></div></header>
+<header><div class="wrap"><img class="logo" src="Logo.png.JPG" alt="NOVELA Café — Sip. Pause. Repeat"><p>Pick your drinks and send your order on WhatsApp</p></div></header>
 <nav id="nav"></nav>
 <main class="wrap" id="menu"></main>
 <footer>All prices in Bahraini Dinar (BD)</footer>
@@ -143,7 +141,6 @@ function stepper(key) {
   return s;
 }
 
-// build the menu
 MENU.forEach(function (sec, si) {
   var a = el('a', '', sec.cat); a.href = '#sec' + si; $('nav').appendChild(a);
   var h = el('h2', '', sec.cat); h.id = 'sec' + si; $('menu').appendChild(h);
