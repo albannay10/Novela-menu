@@ -35,7 +35,7 @@ const ITEMS=[
 {id:'st',name:'Silent Trouble',desc:'A tropical twist.',price:1.8,cat:'mojitos'},
 {id:'th',name:'Tropic Haze',desc:'A fruity tropical escape.',price:1.8,cat:'mojitos'},
 {id:'nc',name:'No Control',desc:'A wild mix of berries.',price:1.8,cat:'mojitos'},
-{id:'sa',name:'Soft Addiction',desc:'A smooth blackberry rush.',price:1.8,cat:'mojitos'}
+{id:'sa',name:'Soft Addiction',desc:'A smooth blackberry rush.',price:1.8,cat:'mojitos',image:'Soft-Addiction.png'}
 ];
 const $=id=>document.getElementById(id),money=n=>n.toFixed(3)+' BD';
 function renderFilters(){let r=$('filters');r.innerHTML='';[['all','All'],['coffee','Coffee & Beverages'],['v60','V60'],['mojitos','Mojitos']].forEach(([key,label])=>{let b=document.createElement('button');b.className='filter'+(active===key?' active':'');b.textContent=label;b.onclick=()=>{active=key;renderFilters();renderProducts()};r.appendChild(b)})}
