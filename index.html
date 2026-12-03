@@ -17,7 +17,7 @@
 <div class="sheet" id="sheet"><aside class="panel"><div class="panel-head"><h2 id="cartTitle">Your order</h2><button class="close" id="close">×</button></div><div id="cartLines"></div><div class="total"><span id="totalTitle">Total</span><span id="sum">0.000 BD</span></div><form class="form"><input id="customer" placeholder="Your name"><textarea id="notes" placeholder="Notes (optional)"></textarea></form><a class="send off" id="send" target="_blank">Send order on WhatsApp</a></aside></div>
 <script>
 const PHONE='201070349860';let language='en',active='all',cart={};
-const T={en:{menu:'OUR MENU',coffee:'COFFEE & BEVERAGES',v60:'V60',signature:'NOVELA SIGNATURE',mojitos:'MOJITOS',all:'All',view:'View cart',cart:'Your order',total:'Total',send:'Send order on WhatsApp',name:'Your name',notes:'Notes (optional)'},ar:{menu:'قائمتنا',coffee:'قهوة ومشروبات',v60:'V60',signature:'توقيع نوفلا',mojitos:'موهيتو',all:'الكل',view:'السلة',cart:'طلبك',total:'الإجمالي',send:'أرسل الطلب عبر واتساب',name:'اسمك',notes:'ملاحظات (اختياري)'}};
+const T={en:{menu:'OUR MENU',coffee:'COFFEE & BEVERAGES',v60:'V60',mojitos:'MOJITOS',all:'All',view:'View cart',cart:'Your order',total:'Total',send:'Send order on WhatsApp',name:'Your name',notes:'Notes (optional)'},ar:{menu:'قائمتنا',coffee:'قهوة ومشروبات',v60:'V60',mojitos:'موهيتو',all:'الكل',view:'السلة',cart:'طلبك',total:'الإجمالي',send:'أرسل الطلب عبر واتساب',name:'اسمك',notes:'ملاحظات (اختياري)'}};
 const ITEMS=[
 {id:'v60',name:'V60 Classic',ar:'V60 كلاسيك',desc:'Pure, balanced and smooth specialty coffee.',descAr:'قهوة مختصة صافية ومتوازنة وناعمة.',price:1.8,cat:'v60'},
 {id:'v70',name:'V70 Fruity',ar:'V70 فاكهي',desc:'Bright and refreshing fruity coffee.',descAr:'قهوة فاكهية منعشة ومشرقة.',price:1.8,cat:'v60'},
@@ -31,7 +31,7 @@ const ITEMS=[
 {id:'cb',name:'Cold Brew',ar:'كولد برو',desc:'Smooth, slow-steeped coffee.',descAr:'قهوة محضّرة على البارد، ناعمة ومنعشة.',price:2,cat:'coffee'},
 {id:'hc',name:'Hot Chocolate',ar:'هوت شوكليت',desc:'Rich chocolate and warm milk.',descAr:'شوكولاتة غنية وحليب دافئ.',price:1.7,cat:'coffee'},
 {id:'karak',name:'Karak',ar:'كرك',desc:'Spiced milk tea.',descAr:'شاي كرك مع الحليب والتوابل.',price:1.8,cat:'coffee'},
-{id:'sig',name:'Signature (Iced)',ar:'سيغنتشر (بارد)',desc:'Our special iced creation.',descAr:'خلطتنا الخاصة المميزة الباردة.',price:2.1,cat:'signature'},
+{id:'sig',name:'Signature (Iced)',ar:'سيغنتشر (بارد)',desc:'Our special iced creation.',descAr:'خلطتنا الخاصة المميزة الباردة.',price:2.1,cat:'coffee'},
 {id:'hb',name:'Hyper Blue',ar:'هايبر بلو',desc:'A bold blue fruity refresher.',descAr:'مشروب فاكهي منعش بلون أزرق جريء.',price:1.8,cat:'mojitos'},
 {id:'st',name:'Silent Trouble',ar:'سايلنت تروبل',desc:'A tropical twist.',descAr:'نكهة استوائية منعشة.',price:1.8,cat:'mojitos'},
 {id:'th',name:'Tropic Haze',ar:'تروبيك هيز',desc:'A fruity tropical escape.',descAr:'هروب فاكهي استوائي.',price:1.8,cat:'mojitos'},
@@ -39,7 +39,7 @@ const ITEMS=[
 {id:'sa',name:'Soft Addiction',ar:'سوفت أديكشن',desc:'A smooth blackberry rush.',descAr:'انتعاشة ناعمة بالتوت الأسود.',price:1.8,cat:'mojitos'}
 ];
 const $=id=>document.getElementById(id);const money=n=>n.toFixed(3)+' BD';const nameOf=i=>language==='ar'?i.ar:i.name;
-function renderFilters(){let r=$('filters');r.innerHTML='';[['all','all'],['coffee','coffee'],['v60','v60'],['signature','signature'],['mojitos','mojitos']].forEach(a=>{let b=document.createElement('button');b.className='filter'+(active===a[0]?' active':'');b.textContent=T[language][a[1]];b.onclick=()=>{active=a[0];renderFilters();renderProducts()};r.appendChild(b)})}
+function renderFilters(){let r=$('filters');r.innerHTML='';[['all','all'],['coffee','coffee'],['v60','v60'],['mojitos','mojitos']].forEach(a=>{let b=document.createElement('button');b.className='filter'+(active===a[0]?' active':'');b.textContent=T[language][a[1]];b.onclick=()=>{active=a[0];renderFilters();renderProducts()};r.appendChild(b)})}
 function keyOf(i,v){return i.id+(v?'|'+v.label:'')}
 function qty(k){return cart[k]?.qty||0}
 function renderProducts(){let r=$('products');r.innerHTML='';ITEMS.forEach(i=>{if(active!=='all'&&i.cat!==active)return;let c=document.createElement('article');c.className='card';c.innerHTML='<div class="placeholder"></div><div class="card-body"><h3>'+nameOf(i)+'</h3><p>'+ (language==='ar'?i.descAr:i.desc)+'</p></div>';let body=c.querySelector('.card-body');if(i.variants){i.variants.forEach(v=>{let k=keyOf(i,v),row=document.createElement('div');row.className='variant';row.innerHTML='<span>'+ (language==='ar'?v.ar:v.label)+' · '+money(v.price)+'</span><div><span>'+ (qty(k)||'')+'</span> <button>+</button></div>';row.querySelector('button').onclick=()=>add(k,i,v.price,language==='ar'?v.ar:v.label);body.appendChild(row)})}else{let row=document.createElement('div');row.className='bottom';row.innerHTML='<span class="price">'+money(i.price)+'</span>';let wrap=document.createElement('span');wrap.className='add-wrap';let badge=document.createElement('b');badge.className='count'+(qty(i.id)?'':' hidden');badge.textContent=qty(i.id);let plus=document.createElement('button');plus.className='add';plus.textContent='+';plus.onclick=()=>add(i.id,i,i.price,'');wrap.append(badge,plus);row.appendChild(wrap);body.appendChild(row)}r.appendChild(c)})}
