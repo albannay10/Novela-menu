@@ -5,222 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Novela Menu</title>
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#09050f; --card:#150f20; --line:#2a1f3d; --text:#f5effc; --muted:#b4a5cc;
-  --purple:#8b5cf6; --purple2:#a855f7; --glow:rgba(139,92,246,.35);
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
+:root{color-scheme:dark;--bg:#09050f;--card:#150f20;--line:#2a1f3d;--text:#f5effc;--muted:#b4a5cc;--purple:#8b5cf6;--purple2:#a855f7;--glow:rgba(139,92,246,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;
-  padding-bottom:110px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;padding-bottom:110px}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
-header{text-align:center;padding:36px 0 18px}
-header h1{margin:0;font-size:34px;letter-spacing:6px;font-weight:800;
-  background:linear-gradient(90deg,var(--purple),var(--purple2));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
+header{text-align:center;padding:24px 0 18px}
+.logo{display:block;width:min(560px,92vw);max-height:240px;height:auto;margin:0 auto 8px;object-fit:contain}
 header p{margin:6px 0 0;color:var(--muted);font-size:14px}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);
-  display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line)}
-nav a{flex:none;color:var(--text);text-decoration:none;font-size:14px;padding:7px 14px;
-  border:1px solid var(--line);border-radius:999px;background:var(--card)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line)}
+nav a{flex:none;color:var(--text);text-decoration:none;font-size:14px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 nav a:active{border-color:var(--purple)}
 h2{margin:30px 0 4px;font-size:20px;letter-spacing:2px;text-transform:uppercase;color:var(--purple2)}
 .note{margin:0 0 12px;color:var(--muted);font-size:13px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
-.item h3{margin:0;font-size:16px;letter-spacing:.5px}
-.item p{margin:4px 0 8px;color:var(--muted);font-size:13.5px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
-.row+.row{border-top:1px dashed var(--line)}
-.lbl{font-size:14px}
-.price{color:var(--purple2);font-weight:700;font-size:14px;white-space:nowrap}
-.step{display:flex;align-items:center;gap:10px}
-.step button{width:34px;height:34px;border-radius:50%;border:1px solid var(--purple);
-  background:transparent;color:var(--text);font-size:20px;line-height:1;cursor:pointer}
-.step button:active{background:var(--purple)}
-.step .q{min-width:18px;text-align:center;font-weight:700}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;
-  padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));
-  background:linear-gradient(180deg,transparent,var(--bg) 35%)}
-.bar button,.send{display:flex;width:100%;max-width:608px;margin:0 auto;align-items:center;
-  justify-content:space-between;padding:15px 18px;border:none;border-radius:14px;
-  background:linear-gradient(90deg,var(--purple),var(--purple2));color:#fff;font-size:16px;
-  font-weight:700;cursor:pointer;box-shadow:0 6px 24px var(--glow);text-decoration:none}
-.bar.hide{display:none}
-.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.7);display:none}
-.sheet.open{display:block}
-.panel{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;
-  background:var(--bg);border-top:1px solid var(--purple);border-radius:22px 22px 0 0;
-  padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
-.panel .in{max-width:608px;margin:0 auto}
-.panel h2{margin-top:0}
-.close{float:right;background:none;border:none;color:var(--muted);font-size:26px;cursor:pointer}
-.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;
-  border-bottom:1px solid var(--line)}
-.line .n{flex:1;font-size:14.5px}
-.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:14px 0}
-.total span:last-child{color:var(--purple2)}
-input,textarea{width:100%;margin:6px 0;padding:12px;border-radius:12px;border:1px solid var(--line);
-  background:var(--card);color:var(--text);font-size:16px;font-family:inherit}
-input:focus,textarea:focus{outline:none;border-color:var(--purple)}
-.send{margin-top:12px;justify-content:center}
-.send.off{opacity:.4;pointer-events:none;box-shadow:none}
-.hint{color:var(--muted);font-size:12.5px;text-align:center;margin:8px 0 0}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 0 10px}
+.item h3{margin:0;font-size:16px;letter-spacing:.5px}.item p{margin:4px 0 8px;color:var(--muted);font-size:13.5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}.row+.row{border-top:1px dashed var(--line)}
+.lbl{font-size:14px}.price{color:var(--purple2);font-weight:700;font-size:14px;white-space:nowrap}
+.step{display:flex;align-items:center;gap:10px}.step button{width:34px;height:34px;border-radius:50%;border:1px solid var(--purple);background:transparent;color:var(--text);font-size:20px;line-height:1;cursor:pointer}.step button:active{background:var(--purple)}.step .q{min-width:18px;text-align:center;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,var(--bg) 35%)}
+.bar button,.send{display:flex;width:100%;max-width:608px;margin:0 auto;align-items:center;justify-content:space-between;padding:15px 18px;border:none;border-radius:14px;background:linear-gradient(90deg,var(--purple),var(--purple2));color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 24px var(--glow);text-decoration:none}.bar.hide{display:none}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.7);display:none}.sheet.open{display:block}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;background:var(--bg);border-top:1px solid var(--purple);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}.panel .in{max-width:608px;margin:0 auto}.panel h2{margin-top:0}
+.close{float:right;background:none;border:none;color:var(--muted);font-size:26px;cursor:pointer}.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.line .n{flex:1;font-size:14.5px}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:14px 0}.total span:last-child{color:var(--purple2)}
+input,textarea{width:100%;margin:6px 0;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;font-family:inherit}input:focus,textarea:focus{outline:none;border-color:var(--purple)}
+.send{margin-top:12px;justify-content:center}.send.off{opacity:.4;pointer-events:none;box-shadow:none}.hint{color:var(--muted);font-size:12.5px;text-align:center;margin:8px 0 0}footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 0 10px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>NOVELA</h1><p>Pick your drinks and send your order on WhatsApp</p></div></header>
+<header><div class="wrap"><img class="logo" src="Logo.png.JPG" alt="NOVELA Café"><p>Pick your drinks and send your order on WhatsApp</p></div></header>
 <nav id="nav"></nav>
 <main class="wrap" id="menu"></main>
 <footer>All prices in Bahraini Dinar (BD)</footer>
-
 <div class="bar hide" id="bar"><button id="open"><span id="cnt"></span><span>View order</span><span id="tot"></span></button></div>
-
-<div class="sheet" id="sheet">
-  <div class="panel"><div class="in">
-    <button class="close" id="close" aria-label="Close">×</button>
-    <h2>Your order</h2>
-    <div id="lines"></div>
-    <div class="total"><span>Total</span><span id="sum"></span></div>
-    <input id="name" placeholder="Your name" maxlength="40" autocomplete="name">
-    <textarea id="notes" rows="2" placeholder="Notes (optional)" maxlength="200"></textarea>
-    <a class="send off" id="send" target="_blank" rel="noopener">Send order on WhatsApp</a>
-    <p class="hint">WhatsApp will open with your order ready. Just press send.</p>
-  </div></div>
-</div>
-
+<div class="sheet" id="sheet"><div class="panel"><div class="in"><button class="close" id="close" aria-label="Close">×</button><h2>Your order</h2><div id="lines"></div><div class="total"><span>Total</span><span id="sum"></span></div><input id="name" placeholder="Your name" maxlength="40" autocomplete="name"><textarea id="notes" rows="2" placeholder="Notes (optional)" maxlength="200"></textarea><a class="send off" id="send" target="_blank" rel="noopener">Send order on WhatsApp</a><p class="hint">WhatsApp will open with your order ready. Just press send.</p></div></div></div>
 <script>
-var PHONE = '201070349860';
-var MENU = [
-  { cat: 'V60', note: 'Hand-brewed filter coffee', items: [
-    { id: 'v60', name: 'V60 Classic', desc: 'Pure, balanced and smooth. The timeless taste of specialty coffee.', v: [{ p: 1.8 }] },
-    { id: 'v70', name: 'V70 Fruity', desc: 'Bright and refreshing with vibrant fruity notes and a lively finish.', v: [{ p: 1.8 }] },
-    { id: 'v80', name: 'V80 Infusion', desc: 'Aromatic and delicate, layered with captivating infused notes.', v: [{ p: 1.8 }] },
-    { id: 'v90', name: 'V90 Honey Caramel', desc: 'Sweet honey notes meet rich caramel tones for a smooth, comforting finish.', v: [{ p: 1.8 }] }
-  ]},
-  { cat: 'Classics', items: [
-    { id: 'esp', name: 'Espresso', desc: 'Bold, rich and intense coffee with a smooth finish.', v: [{ l: 'Single', p: 1.4 }, { l: 'Double', p: 1.6 }] },
-    { id: 'lat', name: 'Latte', desc: 'Smooth espresso blended with creamy steamed milk.', v: [{ p: 1.7 }] },
-    { id: 'hamer', name: 'Hot Americano', desc: 'Rich espresso balanced with hot water for a clean, bold taste.', v: [{ p: 1.5 }] },
-    { id: 'iamer', name: 'Iced Americano', desc: 'Bold espresso, chilled water and ice. Refreshingly simple.', v: [{ p: 1.5 }] },
-    { id: 'spl', name: 'Spanish Latte', desc: 'A creamy blend of espresso, fresh milk and sweet condensed milk.', v: [{ p: 1.9 }] },
-    { id: 'cb', name: 'Cold Brew', desc: 'Slow-steeped coffee with a smooth, mellow and refreshing finish.', v: [{ p: 2.0 }] },
-    { id: 'hc', name: 'Hot Chocolate', desc: 'Rich chocolate blended with warm, creamy milk.', v: [{ p: 1.7 }] }
-  ]},
-  { cat: 'Novela Signature', note: 'Iced', items: [
-    { id: 'sig', name: 'Signature (Iced)', desc: 'Our special creation, served cold and crafted to tell a unique flavor story.', v: [{ p: 2.1 }] }
-  ]},
-  { cat: 'Mojito', note: 'Iced', items: [
-    { id: 'hb', name: 'Hyper Blue', desc: 'A bold blue rush that wakes up your mood.', v: [{ p: 1.8 }] },
-    { id: 'st', name: 'Silent Trouble', desc: 'A tropical twist with a little trouble.', v: [{ p: 1.8 }] },
-    { id: 'th', name: 'Tropic Haze', desc: 'A fruity escape to a tropical mood.', v: [{ p: 1.8 }] },
-    { id: 'nc', name: 'No Control', desc: 'A wild mix of berries that takes over.', v: [{ p: 1.8 }] },
-    { id: 'sa', name: 'Soft Addiction', desc: 'A smooth blackberry rush you’ll keep coming back to.', v: [{ p: 1.8 }] }
-  ]}
+var PHONE='201070349860';
+var MENU=[
+{cat:'V60',note:'Hand-brewed filter coffee',items:[{id:'v60',name:'V60 Classic',desc:'Pure, balanced and smooth. The timeless taste of specialty coffee.',v:[{p:1.8}]},{id:'v70',name:'V70 Fruity',desc:'Bright and refreshing with vibrant fruity notes and a lively finish.',v:[{p:1.8}]},{id:'v80',name:'V80 Infusion',desc:'Aromatic and delicate, layered with captivating infused notes.',v:[{p:1.8}]},{id:'v90',name:'V90 Honey Caramel',desc:'Sweet honey notes meet rich caramel tones for a smooth, comforting finish.',v:[{p:1.8}]}]},
+{cat:'Classics',items:[{id:'esp',name:'Espresso',desc:'Bold, rich and intense coffee with a smooth finish.',v:[{l:'Single',p:1.4},{l:'Double',p:1.6}]},{id:'lat',name:'Latte',desc:'Smooth espresso blended with creamy steamed milk.',v:[{p:1.7}]},{id:'hamer',name:'Hot Americano',desc:'Rich espresso balanced with hot water for a clean, bold taste.',v:[{p:1.5}]},{id:'iamer',name:'Iced Americano',desc:'Bold espresso, chilled water and ice. Refreshingly simple.',v:[{p:1.5}]},{id:'spl',name:'Spanish Latte',desc:'A creamy blend of espresso, fresh milk and sweet condensed milk.',v:[{p:1.9}]},{id:'cb',name:'Cold Brew',desc:'Slow-steeped coffee with a smooth, mellow and refreshing finish.',v:[{p:2}]},{id:'hc',name:'Hot Chocolate',desc:'Rich chocolate blended with warm, creamy milk.',v:[{p:1.7}]}]},
+{cat:'Novela Signature',note:'Iced',items:[{id:'sig',name:'Signature (Iced)',desc:'Our special creation, served cold and crafted to tell a unique flavor story.',v:[{p:2.1}]}]},
+{cat:'Mojito',note:'Iced',items:[{id:'hb',name:'Hyper Blue',desc:'A bold blue rush that wakes up your mood.',v:[{p:1.8}]},{id:'st',name:'Silent Trouble',desc:'A tropical twist with a little trouble.',v:[{p:1.8}]},{id:'th',name:'Tropic Haze',desc:'A fruity escape to a tropical mood.',v:[{p:1.8}]},{id:'nc',name:'No Control',desc:'A wild mix of berries that takes over.',v:[{p:1.8}]},{id:'sa',name:'Soft Addiction',desc:"A smooth blackberry rush you'll keep coming back to.",v:[{p:1.8}]}]}
 ];
-
-var cart = {};   // key -> qty
-var info = {};   // key -> {name, price}
-var $ = function (id) { return document.getElementById(id); };
-function bd(n) { return n.toFixed(3) + ' BD'; }
-function el(tag, cls, text) {
-  var e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text !== undefined) e.textContent = text;
-  return e;
-}
-function stepper(key) {
-  var s = el('div', 'step');
-  var minus = el('button', '', '−'); minus.setAttribute('aria-label', 'Remove one');
-  var q = el('span', 'q', '0'); q.setAttribute('data-q', key);
-  var plus = el('button', '', '+'); plus.setAttribute('aria-label', 'Add one');
-  minus.onclick = function () { change(key, -1); };
-  plus.onclick = function () { change(key, 1); };
-  s.appendChild(minus); s.appendChild(q); s.appendChild(plus);
-  return s;
-}
-
-// build the menu
-MENU.forEach(function (sec, si) {
-  var a = el('a', '', sec.cat); a.href = '#sec' + si; $('nav').appendChild(a);
-  var h = el('h2', '', sec.cat); h.id = 'sec' + si; $('menu').appendChild(h);
-  if (sec.note) $('menu').appendChild(el('p', 'note', sec.note));
-  sec.items.forEach(function (it) {
-    var card = el('div', 'item');
-    card.appendChild(el('h3', '', it.name));
-    card.appendChild(el('p', '', it.desc));
-    it.v.forEach(function (v, vi) {
-      var key = it.id + '|' + vi;
-      info[key] = { name: it.name + (v.l ? ' (' + v.l + ')' : ''), price: v.p };
-      var row = el('div', 'row');
-      var left = el('div');
-      if (v.l) left.appendChild(el('span', 'lbl', v.l + '  '));
-      left.appendChild(el('span', 'price', bd(v.p)));
-      row.appendChild(left); row.appendChild(stepper(key));
-      card.appendChild(row);
-    });
-    $('menu').appendChild(card);
-  });
-});
-
-function change(key, d) {
-  var n = (cart[key] || 0) + d;
-  if (n <= 0) delete cart[key]; else cart[key] = Math.min(n, 20);
-  refresh();
-}
-
-function refresh() {
-  var count = 0, total = 0;
-  Object.keys(cart).forEach(function (k) { count += cart[k]; total += cart[k] * info[k].price; });
-  document.querySelectorAll('[data-q]').forEach(function (e) {
-    e.textContent = cart[e.getAttribute('data-q')] || 0;
-  });
-  $('bar').classList.toggle('hide', count === 0);
-  $('cnt').textContent = count + (count === 1 ? ' item' : ' items');
-  $('tot').textContent = bd(total);
-  $('sum').textContent = bd(total);
-
-  var lines = $('lines'); lines.textContent = '';
-  Object.keys(cart).forEach(function (k) {
-    var line = el('div', 'line');
-    var n = el('div', 'n', info[k].name + ' · ' + bd(info[k].price));
-    line.appendChild(n); line.appendChild(stepper(k));
-    lines.appendChild(line);
-  });
-  document.querySelectorAll('#lines [data-q]').forEach(function (e) {
-    e.textContent = cart[e.getAttribute('data-q')] || 0;
-  });
-  if (count === 0) $('sheet').classList.remove('open');
-  updateLink(count, total);
-}
-
-function updateLink(count, total) {
-  var name = $('name').value.trim();
-  var msg = 'New order - Novela\n';
-  if (name) msg += 'Name: ' + name + '\n';
-  msg += '\n';
-  Object.keys(cart).forEach(function (k) {
-    msg += cart[k] + 'x ' + info[k].name + ' - ' + bd(cart[k] * info[k].price) + '\n';
-  });
-  msg += '\nTotal: ' + bd(total);
-  var notes = $('notes').value.trim();
-  if (notes) msg += '\nNotes: ' + notes;
-  var a = $('send');
-  a.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
-  a.classList.toggle('off', !(count > 0 && name));
-}
-
-$('open').onclick = function () { $('sheet').classList.add('open'); };
-$('close').onclick = function () { $('sheet').classList.remove('open'); };
-$('sheet').onclick = function (e) { if (e.target === $('sheet')) $('sheet').classList.remove('open'); };
-$('name').oninput = refresh;
-$('notes').oninput = refresh;
-refresh();
+var cart={},info={},$=function(id){return document.getElementById(id)};function bd(n){return n.toFixed(3)+' BD'}function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}function stepper(key){var s=el('div','step'),minus=el('button','','−'),q=el('span','q','0'),plus=el('button','','+');minus.setAttribute('aria-label','Remove one');q.setAttribute('data-q',key);plus.setAttribute('aria-label','Add one');minus.onclick=function(){change(key,-1)};plus.onclick=function(){change(key,1)};s.appendChild(minus);s.appendChild(q);s.appendChild(plus);return s}
+MENU.forEach(function(sec,si){var a=el('a','',sec.cat);a.href='#sec'+si;$('nav').appendChild(a);var h=el('h2','',sec.cat);h.id='sec'+si;$('menu').appendChild(h);if(sec.note)$('menu').appendChild(el('p','note',sec.note));sec.items.forEach(function(it){var card=el('div','item');card.appendChild(el('h3','',it.name));card.appendChild(el('p','',it.desc));it.v.forEach(function(v,vi){var key=it.id+'|'+vi;info[key]={name:it.name+(v.l?' ('+v.l+')':''),price:v.p};var row=el('div','row'),left=el('div');if(v.l)left.appendChild(el('span','lbl',v.l+'  '));left.appendChild(el('span','price',bd(v.p)));row.appendChild(left);row.appendChild(stepper(key));card.appendChild(row)});$('menu').appendChild(card)})});
+function change(key,d){var n=(cart[key]||0)+d;if(n<=0)delete cart[key];else cart[key]=Math.min(n,20);refresh()}function refresh(){var count=0,total=0;Object.keys(cart).forEach(function(k){count+=cart[k];total+=cart[k]*info[k].price});document.querySelectorAll('[data-q]').forEach(function(e){e.textContent=cart[e.getAttribute('data-q')]||0});$('bar').classList.toggle('hide',count===0);$('cnt').textContent=count+(count===1?' item':' items');$('tot').textContent=bd(total);$('sum').textContent=bd(total);var lines=$('lines');lines.textContent='';Object.keys(cart).forEach(function(k){var line=el('div','line'),n=el('div','n',info[k].name+' · '+bd(info[k].price));line.appendChild(n);line.appendChild(stepper(k));lines.appendChild(line)});document.querySelectorAll('#lines [data-q]').forEach(function(e){e.textContent=cart[e.getAttribute('data-q')]||0});if(count===0)$('sheet').classList.remove('open');updateLink(count,total)}
+function updateLink(count,total){var name=$('name').value.trim(),msg='New order - Novela\n';if(name)msg+='Name: '+name+'\n';msg+='\n';Object.keys(cart).forEach(function(k){msg+=cart[k]+'x '+info[k].name+' - '+bd(cart[k]*info[k].price)+'\n'});msg+='\nTotal: '+bd(total);var notes=$('notes').value.trim();if(notes)msg+='\nNotes: '+notes;var a=$('send');a.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);a.classList.toggle('off',!(count>0&&name))}
+$('open').onclick=function(){ $('sheet').classList.add('open')};$('close').onclick=function(){ $('sheet').classList.remove('open')};$('sheet').onclick=function(e){if(e.target===$('sheet'))$('sheet').classList.remove('open')};$('name').oninput=refresh;$('notes').oninput=refresh;refresh();
 </script>
 </body>
 </html>
